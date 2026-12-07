@@ -11,8 +11,8 @@
     <link rel="icon" type="image/svg+xml" href="./jc-mark.svg" />
     <link rel="apple-touch-icon" href="./jc-mark.svg" />
     <title>Jonny's Chart</title>
-    <script type="module" crossorigin src="./assets/index-ClgBLejg.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BShuIbOF.css">
+    <script type="module" crossorigin src="./assets/index-DQClJXVP.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-f6FccOT7.css">
   </head>
   <body>
     <header class="toolbar" id="toolbar">
@@ -249,6 +249,11 @@
         <button id="ind-btn" class="btn ind-btn" title="Add or customize indicators (shortcut: /)">
           <span class="ind-fx">fx</span> Indicators <span id="ind-badge" class="ind-badge hidden"></span>
         </button>
+
+        <!-- Private Coinbase Trade (only shown on your own APK or local PC) -->
+        <button id="cb-trade-btn" class="btn cb-trade-btn hidden" title="Private Coinbase BTC-PERP-INTX trading vault">
+          &#128274; Trade
+        </button>
       </div>
 
       <div class="group pane-wrap">
@@ -453,6 +458,18 @@
           <span class="spacer"></span>
           <button id="ind-settings-done" class="btn primary small">Done</button>
         </div>
+      </div>
+    </div>
+
+    <!-- Private Coinbase Trading modal -->
+    <div id="cb-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Coinbase Trading">
+      <div class="modal-card cb-modal-card">
+        <div class="modal-head">
+          <span class="modal-title"><span class="ind-fx">CB</span> Coinbase Perps</span>
+          <span class="modal-hint">Encrypted on-device</span>
+          <button id="cb-close" class="btn small" title="Close (Esc)">&#10005;</button>
+        </div>
+        <div id="cb-body" class="cb-body"></div>
       </div>
     </div>
 
