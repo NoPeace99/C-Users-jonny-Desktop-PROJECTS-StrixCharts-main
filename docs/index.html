@@ -11,13 +11,17 @@
     <link rel="icon" type="image/svg+xml" href="./jc-mark.svg" />
     <link rel="apple-touch-icon" href="./jc-mark.svg" />
     <title>Jonny's Chart</title>
-    <script type="module" crossorigin src="./assets/index-DsWbTq8c.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B1sHLBFe.css">
+    <script type="module" crossorigin src="./assets/index-BGNHAP1T.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BShuIbOF.css">
   </head>
   <body>
     <header class="toolbar" id="toolbar">
-      <div class="brand"><img class="brand-mark" src="./jc-mark.svg" alt="JC" /><span class="brand-name">Jonny's <em>Chart</em></span></div>
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 64 64" width="26" height="26" aria-label="JC"><defs><linearGradient id="jc-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#132620"/><stop offset="100%" stop-color="#070e0c"/></linearGradient><linearGradient id="jc-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5ef5b8"/><stop offset="50%" stop-color="#10b981"/><stop offset="100%" stop-color="#065f46"/></linearGradient><linearGradient id="jc-txt" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0%" stop-color="#a7f3d0"/><stop offset="50%" stop-color="#34d399"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="14" fill="url(#jc-bg)" stroke="url(#jc-ring)" stroke-width="2.4"/><path d="M27 18 V37 C27 42.5 23.2 46 17.8 46 C14.5 46 12.1 44.8 10.6 43 L13.8 39.2 C14.8 40.3 16 41 17.6 41 C20.1 41 21.6 39.4 21.6 36.6 V18 Z" fill="url(#jc-txt)"/><path d="M51.5 24.4 C49.4 21.9 46.6 20.6 43.2 20.6 C37.2 20.6 33 25.1 33 32 C33 38.9 37.2 43.4 43.2 43.4 C46.7 43.4 49.5 42 51.6 39.4 L54.8 42.7 C51.9 46.2 47.9 48.2 42.9 48.2 C34 48.2 27.6 41.6 27.6 32 C27.6 22.4 34 15.8 42.9 15.8 C47.9 15.8 51.9 17.7 54.7 21.1 Z" fill="url(#jc-txt)"/><circle cx="24.3" cy="14.2" r="2" fill="#5ef5b8"/></svg>
+        <span class="brand-name">Jonny's <em>Chart</em></span>
+      </div>
       <button id="mob-menu-btn" class="btn mob-only" title="Toggle tools menu">&#9776; Tools</button>
+      <button id="bar-hide-btn" class="btn small bar-hide-btn" title="Slide header out for full-screen chart">&#9650;</button>
 
       <div class="group">
         <label class="field">
@@ -46,6 +50,14 @@
           <button class="btn caret" data-pop="fp-pop" title="Footprint settings">&#9662;</button>
           <div id="fp-pop" class="popover hidden">
             <div class="pop-title">Footprint</div>
+            <div class="row">
+              <span>Mode</span>
+              <div class="seg" id="fp-mode">
+                <button class="btn" data-v="ba" title="Sell (bid) left × Buy (ask) right">Bid × Ask</button>
+                <button class="btn" data-v="delta" title="Net delta (buy minus sell) per price row">Delta</button>
+                <button class="btn" data-v="vol" title="Total volume per price row">Volume</button>
+              </div>
+            </div>
             <label class="row" title="Price height of each footprint row. Auto adapts to the zoom level.">
               <span>Row size</span><select id="fp-row"></select>
             </label>
@@ -58,9 +70,46 @@
                 <option value="4">400%</option>
               </select>
             </label>
-            <label class="row check" title="Show each candle's overall volume delta (buy minus sell) below the footprint">
-              <input id="fp-delta" type="checkbox" checked /> <span>Show candle delta</span>
+            <label class="row fp-slider-row" title="Width of the OHLC candle drawn next to the footprint table">
+              <span>Candle size</span>
+              <span class="fp-slider-wrap"><input id="fp-cw" type="range" min="4" max="24" step="1" /><b id="fp-cw-v"></b></span>
             </label>
+            <label class="row fp-slider-row" title="Scale of footprint table width and cell numbers">
+              <span>Table size</span>
+              <span class="fp-slider-wrap"><input id="fp-ts" type="range" min="70" max="160" step="5" /><b id="fp-ts-v"></b></span>
+            </label>
+            <label class="row fp-slider-row" title="Candle spacing where numbers start fading into bars (lower = stay sharp further zoomed out)">
+              <span>Fade zoom</span>
+              <span class="fp-slider-wrap"><input id="fp-fade" type="range" min="24" max="100" step="2" /><b id="fp-fade-v"></b></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Candle Volume Delta (works with or without Footprint) -->
+        <div class="split">
+          <button id="cd-toggle" class="btn" title="Show overall candle volume delta (works on regular candles and footprints)">Delta</button>
+          <button class="btn caret" data-pop="cd-pop" title="Candle volume delta settings">&#9662;</button>
+          <div id="cd-pop" class="popover hidden">
+            <div class="pop-title">Candle Volume Delta</div>
+            <div class="row">
+              <span>Position</span>
+              <div class="seg" id="cd-pos">
+                <button class="btn" data-v="candle" title="Tucked directly below each candle wick">Under candle</button>
+                <button class="btn" data-v="bottom" title="Aligned neatly in a horizontal row along the bottom">Bottom row</button>
+              </div>
+            </div>
+            <label class="row fp-slider-row" title="Size of the delta badge and text">
+              <span>Size</span>
+              <span class="fp-slider-wrap"><input id="cd-size" type="range" min="60" max="200" step="10" /><b id="cd-size-v"></b></span>
+            </label>
+            <label class="row fp-slider-row" title="Candle spacing where delta badges start fading out (lower = visible further zoomed out)">
+              <span>Fade zoom</span>
+              <span class="fp-slider-wrap"><input id="cd-fade" type="range" min="14" max="60" step="2" /><b id="cd-fade-v"></b></span>
+            </label>
+            <label class="row check" title="Also show Delta % = (buy - sell) / total volume inside each badge">
+              <input id="cd-pct" type="checkbox" /> <span>Show Delta %</span>
+            </label>
+            <div class="pop-note">Works on both regular candles and footprint candles.</div>
           </div>
         </div>
 
@@ -300,6 +349,7 @@
 
     <div class="work">
     <main class="chart-wrap">
+      <button id="bar-show-btn" class="bar-show-btn hidden" title="Slide header back in">JC &#9662;</button>
       <div id="chart"></div>
       <button id="auto-scale" class="auto-scale active hidden">Auto</button>
       <div class="draw-bar" id="draw-bar">
@@ -342,6 +392,7 @@
       </div>
     </main>
     <aside id="dom" class="dom hidden">
+      <div id="dom-resizer" class="dom-resizer" title="Drag to resize order book"></div>
       <div class="dom-head">
         <span class="dom-title">Order book</span>
         <label class="field" title="Price grouping: one row per this much price"><select id="dom-group"></select></label>
@@ -363,7 +414,7 @@
       <span>Times in UTC</span>
       <span class="foot-sep">·</span>
       <a class="foot-link" href="./help" target="_blank" rel="noopener" title="How to use Jonny's Chart">Help</a>
-      <span class="foot-brand"><img src="./jc-mark.svg" alt="JC" />Jonny's Chart <span id="version"></span></span>
+      <span class="foot-brand"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#0b1713" stroke="#2ee59d" stroke-width="3"/><path d="M27 18 V37 C27 42.5 23.2 46 17.8 46 C14.5 46 12.1 44.8 10.6 43 L13.8 39.2 C14.8 40.3 16 41 17.6 41 C20.1 41 21.6 39.4 21.6 36.6 V18 Z" fill="#34d399"/><path d="M51.5 24.4 C49.4 21.9 46.6 20.6 43.2 20.6 C37.2 20.6 33 25.1 33 32 C33 38.9 37.2 43.4 43.2 43.4 C46.7 43.4 49.5 42 51.6 39.4 L54.8 42.7 C51.9 46.2 47.9 48.2 42.9 48.2 C34 48.2 27.6 41.6 27.6 32 C27.6 22.4 34 15.8 42.9 15.8 C47.9 15.8 51.9 17.7 54.7 21.1 Z" fill="#34d399"/></svg>Jonny's Chart <span id="version"></span></span>
     </footer>
 
     <!-- TradingView-style Indicators modal -->
