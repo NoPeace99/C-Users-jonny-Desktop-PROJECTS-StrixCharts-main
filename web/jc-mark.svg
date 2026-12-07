@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="jc-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#132620"/>
+      <stop offset="100%" stop-color="#070e0c"/>
+    </linearGradient>
+    <linearGradient id="jc-ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5ef5b8"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#065f46"/>
+    </linearGradient>
+    <linearGradient id="jc-text" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#a7f3d0"/>
+      <stop offset="50%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded luxury badge -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#jc-bg)" stroke="url(#jc-ring)" stroke-width="2.2"/>
+  <rect x="6" y="6" width="52" height="52" rx="10.5" fill="none" stroke="rgba(94,245,184,0.16)" stroke-width="1"/>
+  <!-- Geometric JC monogram -->
+  <path d="M27 18 V37 C27 42.5 23.2 46 17.8 46 C14.5 46 12.1 44.8 10.6 43 L13.8 39.2 C14.8 40.3 16 41 17.6 41 C20.1 41 21.6 39.4 21.6 36.6 V18 Z" fill="url(#jc-text)"/>
+  <path d="M51.5 24.4 C49.4 21.9 46.6 20.6 43.2 20.6 C37.2 20.6 33 25.1 33 32 C33 38.9 37.2 43.4 43.2 43.4 C46.7 43.4 49.5 42 51.6 39.4 L54.8 42.7 C51.9 46.2 47.9 48.2 42.9 48.2 C34 48.2 27.6 41.6 27.6 32 C27.6 22.4 34 15.8 42.9 15.8 C47.9 15.8 51.9 17.7 54.7 21.1 Z" fill="url(#jc-text)"/>
+  <!-- Subtle candlestick accent dot -->
+  <circle cx="24.3" cy="14.2" r="2" fill="#5ef5b8"/>
+</svg>
