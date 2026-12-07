@@ -11,7 +11,7 @@
     <link rel="icon" type="image/svg+xml" href="./jc-mark.svg" />
     <link rel="apple-touch-icon" href="./jc-mark.svg" />
     <title>Jonny's Chart</title>
-    <script type="module" crossorigin src="./assets/index-BGNHAP1T.js"></script>
+    <script type="module" crossorigin src="./assets/index-ClgBLejg.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-BShuIbOF.css">
   </head>
   <body>
@@ -72,11 +72,11 @@
             </label>
             <label class="row fp-slider-row" title="Width of the OHLC candle drawn next to the footprint table">
               <span>Candle size</span>
-              <span class="fp-slider-wrap"><input id="fp-cw" type="range" min="4" max="24" step="1" /><b id="fp-cw-v"></b></span>
+              <span class="fp-slider-wrap"><input id="fp-cw" type="range" min="4" max="36" step="1" /><b id="fp-cw-v"></b></span>
             </label>
             <label class="row fp-slider-row" title="Scale of footprint table width and cell numbers">
               <span>Table size</span>
-              <span class="fp-slider-wrap"><input id="fp-ts" type="range" min="70" max="160" step="5" /><b id="fp-ts-v"></b></span>
+              <span class="fp-slider-wrap"><input id="fp-ts" type="range" min="65" max="220" step="5" /><b id="fp-ts-v"></b></span>
             </label>
             <label class="row fp-slider-row" title="Candle spacing where numbers start fading into bars (lower = stay sharp further zoomed out)">
               <span>Fade zoom</span>
@@ -94,13 +94,15 @@
             <div class="row">
               <span>Position</span>
               <div class="seg" id="cd-pos">
-                <button class="btn" data-v="candle" title="Tucked directly below each candle wick">Under candle</button>
-                <button class="btn" data-v="bottom" title="Aligned neatly in a horizontal row along the bottom">Bottom row</button>
+                <button class="btn" data-v="under" title="Below each candle wick">Under</button>
+                <button class="btn" data-v="over" title="Above each candle wick">Over</button>
+                <button class="btn" data-v="side" title="Next to each candle body">Side</button>
+                <button class="btn" data-v="bottom" title="Aligned along the bottom row">Bottom</button>
               </div>
             </div>
             <label class="row fp-slider-row" title="Size of the delta badge and text">
               <span>Size</span>
-              <span class="fp-slider-wrap"><input id="cd-size" type="range" min="60" max="200" step="10" /><b id="cd-size-v"></b></span>
+              <span class="fp-slider-wrap"><input id="cd-size" type="range" min="60" max="240" step="10" /><b id="cd-size-v"></b></span>
             </label>
             <label class="row fp-slider-row" title="Candle spacing where delta badges start fading out (lower = visible further zoomed out)">
               <span>Fade zoom</span>
