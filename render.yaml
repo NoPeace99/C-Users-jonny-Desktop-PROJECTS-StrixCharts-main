@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: jonnys-chart
+    runtime: docker
+    region: frankfurt
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+    disk:
+      name: jonnys-chart-data
+      mountPath: /app/data
+      sizeGB: 10

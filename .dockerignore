@@ -1,0 +1,8 @@
+.venv/
+.tools/
+data/
+frontend/node_modules/
+__pycache__/
+*.pyc
+.git/
+Start.bat
