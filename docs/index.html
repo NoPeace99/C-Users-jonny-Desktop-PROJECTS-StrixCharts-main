@@ -11,8 +11,8 @@
     <link rel="icon" type="image/svg+xml" href="./jc-mark.svg" />
     <link rel="apple-touch-icon" href="./jc-mark.svg" />
     <title>Jonny's Chart</title>
-    <script type="module" crossorigin src="./assets/index-ChPJvw4C.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bq9PZpJS.css">
+    <script type="module" crossorigin src="./assets/index-lLfTCSFm.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CK2A45dn.css">
   </head>
   <body>
     <header class="toolbar" id="toolbar">
@@ -94,6 +94,7 @@
             <div class="row">
               <span>Position</span>
               <div class="seg" id="cd-pos">
+                <button class="btn" data-v="auto" title="Green candles above, red candles below">Auto</button>
                 <button class="btn" data-v="under" title="Below each candle wick">Under</button>
                 <button class="btn" data-v="over" title="Above each candle wick">Over</button>
                 <button class="btn" data-v="side" title="Next to each candle body">Side</button>
@@ -108,8 +109,16 @@
               <span>Fade zoom</span>
               <span class="fp-slider-wrap"><input id="cd-fade" type="range" min="4" max="50" step="2" /><b id="cd-fade-v"></b></span>
             </label>
-            <label class="row check" title="Also show Delta % = (buy - sell) / total volume inside each badge">
-              <input id="cd-pct" type="checkbox" /> <span>Show Delta %</span>
+            <div class="row">
+              <span>Format</span>
+              <div class="seg" id="cd-fmt">
+                <button class="btn" data-v="ratio" title="Net delta over total candle volume (e.g. -300 / 800)">Delta / Vol</button>
+                <button class="btn" data-v="delta" title="Net candle delta only">Delta</button>
+                <button class="btn" data-v="pct" title="Net delta + Delta %">Delta + %</button>
+              </div>
+            </div>
+            <label class="row check" title="Outline absorption / divergence candles in gold (green candle with negative delta, or red candle with positive delta)">
+              <input id="cd-div" type="checkbox" checked /> <span>Highlight absorption</span>
             </label>
             <div class="pop-note">Works on both regular candles and footprint candles.</div>
           </div>
@@ -250,6 +259,57 @@
           <span class="ind-fx">fx</span> Indicators <span id="ind-badge" class="ind-badge hidden"></span>
         </button>
 
+        <!-- Sessions & Key Levels -->
+        <div class="split">
+          <button id="lvl-toggle" class="btn" title="Trading sessions (Asia/London/NY) & Key Levels (PDH/PDL/DO)">Levels</button>
+          <button class="btn caret" data-pop="lvl-pop" title="Sessions & Key Levels settings">&#9662;</button>
+          <div id="lvl-pop" class="popover hidden">
+            <div class="pop-title">Sessions &amp; Key Levels</div>
+            <label class="row check" title="Shaded Asia (00–08), London (07–16), and NY (13–22 UTC) sessions">
+              <input id="lvl-sess" type="checkbox" /> <span>Asia / London / NY Sessions</span>
+            </label>
+            <label class="row check" title="Prior Day High (PDH) and Prior Day Low (PDL) horizontal levels">
+              <input id="lvl-pdhl" type="checkbox" /> <span>Prior Day High / Low (PDH / PDL)</span>
+            </label>
+            <label class="row check" title="Today's 00:00 UTC Daily Open line">
+              <input id="lvl-do" type="checkbox" /> <span>Daily Open (00:00 UTC)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Price Alerts -->
+        <div class="split">
+          <button id="al-btn" class="btn" data-pop="al-pop" title="Price alerts with sound notification">&#128276; <span id="al-badge" class="ind-badge hidden"></span></button>
+          <div id="al-pop" class="popover hidden">
+            <div class="pop-title">Price Alerts (<span id="al-sym"></span>)</div>
+            <div class="al-add-row">
+              <input id="al-price" type="number" step="any" placeholder="Price" />
+              <select id="al-dir" title="Trigger condition">
+                <option value="above">Crosses above</option>
+                <option value="below">Crosses below</option>
+              </select>
+              <button id="al-add" class="btn primary small">Add</button>
+            </div>
+            <div id="al-list" class="al-list"></div>
+          </div>
+        </div>
+
+        <!-- Layout Presets -->
+        <div class="split">
+          <button id="pr-btn" class="btn" data-pop="pr-pop" title="Switch or save chart layout presets">Presets &#9662;</button>
+          <div id="pr-pop" class="popover hidden">
+            <div class="pop-title">Layout Presets</div>
+            <div id="pr-list" class="pr-list"></div>
+            <div class="al-add-row">
+              <input id="pr-name" type="text" placeholder="New preset name..." />
+              <button id="pr-save" class="btn primary small">Save</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Split-Screen Multi-Chart -->
+        <button id="split-btn" class="btn" title="Toggle Split-Screen Multi-Chart (2 independent live charts)">&#8862; Split</button>
+
         <!-- Private Coinbase Trade (only shown on your own APK or local PC) -->
         <button id="cb-trade-btn" class="btn cb-trade-btn hidden" title="Private Coinbase BTC-PERP-INTX trading vault">
           &#128274; Trade
@@ -309,6 +369,7 @@
       <span id="lv-state" class="lv-state"><span class="lv-dot"></span><span id="lv-state-text">Connecting</span></span>
       <span id="lv-delay" class="muted" title="Time from Binance sending a trade until it reached this computer"></span>
       <span id="lv-clock" class="rp-clock" title="Binance's clock (UTC)"></span>
+      <span id="mkt-stats" class="mkt-stats"></span>
       <span class="sep"></span>
       <label class="field" title="How many days before today to show (they load from the archives)"><span>Days back</span>
         <select id="lv-days"></select></label>
@@ -411,6 +472,10 @@
       </div>
       <div class="dom-body"><canvas></canvas><div class="dom-note hidden"></div></div>
     </aside>
+    <div id="split-pane" class="split-pane hidden">
+      <div id="split-resizer" class="dom-resizer" title="Drag to resize split chart"></div>
+      <iframe id="split-frame" class="split-frame" title="Second chart"></iframe>
+    </div>
     </div>
 
     <footer class="statusbar">
@@ -437,8 +502,10 @@
         </div>
         <div class="ind-tabs" id="ind-tabs">
           <button class="btn active" data-tab="all">All</button>
+          <button class="btn" data-tab="community">Community</button>
           <button class="btn" data-tab="overlay">Overlays</button>
           <button class="btn" data-tab="pane">Oscillators</button>
+          <button class="btn" data-tab="custom">+ Custom</button>
           <button class="btn" data-tab="active">Active (<span id="ind-active-count">0</span>)</button>
         </div>
         <div id="ind-list" class="ind-list"></div>
