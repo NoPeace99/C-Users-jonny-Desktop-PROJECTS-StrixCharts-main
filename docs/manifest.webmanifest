@@ -1,7 +1,7 @@
 {
   "name": "Jonny's Chart",
   "short_name": "Jonny's Chart",
-  "description": "Order flow & technical charts for Binance futures: footprint, delta, 57+ indicators, replay and live.",
+  "description": "Order flow & technical charts for Binance futures: footprint, delta, 67+ indicators, replay and live.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -10,10 +10,22 @@
   "theme_color": "#070b0a",
   "icons": [
     {
+      "src": "./jc-icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./jc-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
       "src": "./jc-mark.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

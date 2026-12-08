@@ -4,15 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#070b0a" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Jonny's Chart" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="./jc-mark.svg" />
-    <link rel="apple-touch-icon" href="./jc-mark.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./jc-icon-180.png" />
     <title>Jonny's Chart</title>
-    <script type="module" crossorigin src="./assets/index-lLfTCSFm.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CK2A45dn.css">
+    <script type="module" crossorigin src="./assets/index-CcSWR_CF.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BFiMIUNj.css">
   </head>
   <body>
     <header class="toolbar" id="toolbar">
@@ -42,6 +43,7 @@
       </div>
 
       <div class="group tf-group" id="timeframes"></div>
+      <select id="candle-style" class="candle-style-sel" title="Candle / chart type (Candles, Hollow, Heikin Ashi, Volume, Delta, Bars, Line, Area, Baseline)"></select>
 
       <div class="group">
         <!-- Footprint -->
@@ -355,6 +357,7 @@
       </div>
 
       <div class="spacer"></div>
+      <button id="snap-btn" class="btn small snap-btn" title="Save chart screenshot (PNG)">&#128247;</button>
       <div class="split settings">
         <button class="btn caret settings-btn" data-pop="settings-pop" title="Settings">&#9881;&#xFE0E;</button>
         <div id="settings-pop" class="popover hidden">
@@ -419,7 +422,11 @@
     <main class="chart-wrap">
       <button id="bar-show-btn" class="bar-show-btn hidden" title="Slide header back in">JC &#9662;</button>
       <div id="chart"></div>
-      <button id="auto-scale" class="auto-scale active hidden">Auto</button>
+      <div id="scale-btns" class="scale-btns hidden">
+        <button id="scale-pct" class="scale-pill" title="Percentage price scale">%</button>
+        <button id="scale-log" class="scale-pill" title="Logarithmic price scale">Log</button>
+        <button id="auto-scale" class="auto-scale active">Auto</button>
+      </div>
       <div class="draw-bar" id="draw-bar">
         <button class="btn icon draw-fold" id="draw-fold" title="Drawing tools"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.8 2.7l2.5 2.5L5.6 12.9 2.5 13.5l.6-3.1z"/><path d="M9.3 4.2l2.5 2.5"/></svg></button>
         <button class="btn icon" data-tool="select" title="Pointer: select, move and reshape drawings (Esc)"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 2l8 6-3.5.8L10.5 13 9 13.8 7 9.6 4 12z" fill="currentColor" stroke="none"/></svg></button>
