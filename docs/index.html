@@ -12,8 +12,8 @@
     <link rel="icon" type="image/svg+xml" href="./jc-mark.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="./jc-icon-180.png" />
     <title>Jonny's Chart</title>
-    <script type="module" crossorigin src="./assets/index-0q4RDs-W.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BIVUxR3P.css">
+    <script type="module" crossorigin src="./assets/index-CzmvVIgb.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CksBVXeH.css">
   </head>
   <body>
     <header class="toolbar" id="toolbar">
@@ -293,6 +293,13 @@
               <button id="al-add" class="btn primary small">Add</button>
             </div>
             <div id="al-list" class="al-list"></div>
+            <div class="pop-title" style="margin-top:8px">Strategy &amp; Indicator Alerts</div>
+            <label class="row check"><input id="sa-ut" type="checkbox" /> <span>UT Bot Buy / Sell</span></label>
+            <label class="row check"><input id="sa-st" type="checkbox" /> <span>Supertrend Flip</span></label>
+            <label class="row check"><input id="sa-rsi" type="checkbox" /> <span>RSI &lt; 30 / &gt; 70</span></label>
+            <label class="row check"><input id="sa-macd" type="checkbox" /> <span>MACD Bull / Bear Cross</span></label>
+            <label class="row check"><input id="sa-abs" type="checkbox" /> <span>Orderflow Absorption</span></label>
+            <label class="row check"><input id="sa-pine" type="checkbox" checked /> <span>Pine Script alertcondition()</span></label>
           </div>
         </div>
 
@@ -311,6 +318,12 @@
 
         <!-- Split-Screen Multi-Chart -->
         <button id="split-btn" class="btn" title="Toggle Split-Screen Multi-Chart (2 independent live charts)">&#8862; Split</button>
+
+        <!-- Live Orderflow & Multi-Timeframe Chart Reader -->
+        <button id="reader-btn" class="btn" title="Live Orderflow (Footprint/Delta/Big Trades) & Multi-Timeframe Chart Reader">&#129504; Reader</button>
+
+        <!-- Bots, Backtester & Top Profitable Whales -->
+        <button id="bw-btn" class="btn" title="Top Profitable Traders (Whales), Grid Bot, and Strategy Backtester">&#129302; Bots</button>
 
         <!-- Private Coinbase Trade (only shown on your own APK or local PC) -->
         <button id="cb-trade-btn" class="btn cb-trade-btn hidden" title="Private Coinbase BTC-PERP-INTX trading vault">
@@ -442,6 +455,7 @@
       </div>
       <div id="legend" class="legend"></div>
       <div id="ind-legends" class="ind-legends"></div>
+      <div id="reader-hud" class="reader-hud hidden"></div>
       <button id="lv-latest" class="btn lv-latest hidden" title="Back to the newest candle">Latest &#8677;</button>
       <div id="welcome" class="welcome">
         <div class="welcome-card">
@@ -544,6 +558,22 @@
           <button id="cb-close" class="btn small" title="Close (Esc)">&#10005;</button>
         </div>
         <div id="cb-body" class="cb-body"></div>
+      </div>
+    </div>
+
+    <!-- Bots, Backtester & Top Traders (Whales) modal -->
+    <div id="bw-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Bots & Top Traders">
+      <div class="modal-card cb-modal-card" style="max-width:520px">
+        <div class="modal-head">
+          <span class="modal-title">&#129302; Bots &amp; Top Traders</span>
+          <button id="bw-close" class="btn small" title="Close (Esc)">&#10005;</button>
+        </div>
+        <div class="bw-tabs">
+          <button class="btn small bw-tab active" data-tab="whales">&#127942; Top Traders</button>
+          <button class="btn small bw-tab" data-tab="grid">&#128202; Grid Bot</button>
+          <button class="btn small bw-tab" data-tab="backtest">&#129514; Backtester</button>
+        </div>
+        <div id="bw-body" class="cb-body"></div>
       </div>
     </div>
 
