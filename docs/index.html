@@ -12,12 +12,13 @@
     <link rel="icon" type="image/svg+xml" href="./jc-mark.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="./jc-icon-180.png" />
     <title>Jonny's Chart — Executive Orderflow Terminal</title>
-    <script type="module" crossorigin src="./assets/index-DFK6YKHA.js"></script>
+    <script type="module" crossorigin src="./assets/index-CF6UgnFg.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vendor-charts-CwqijZ85.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-Up3DugDq.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Bs1TACuu.css">
   </head>
   <body>
     <header class="toolbar lux-toolbar" id="toolbar">
+      <div class="tb-row tb-row-top">
       <!-- ZONE 1: Brand Crest & Instrument -->
       <div class="tb-zone tb-brand-zone">
         <div class="brand">
@@ -435,6 +436,44 @@
           </div>
         </div>
       </div>
+      </div>
+
+      <div class="tb-row tb-row-bot">
+      <!-- FUSED LIVE TELEMETRY (sits cleanly in Row 2 left space on PC; compact 1-line strip on mobile) -->
+      <div id="live-bar" class="tb-live-inline live-bar hidden">
+        <span id="lv-state" class="lv-state"><span class="lv-dot"></span><span id="lv-state-text">Connecting</span></span>
+        <span id="lv-delay" class="muted" title="Exchange latency"></span>
+        <span id="lv-clock" class="rp-clock" title="Exchange clock (UTC)"></span>
+        <span id="session-pill" class="session-pill" title="Current institutional market session & countdown (UTC)"></span>
+        <span id="mkt-stats" class="mkt-stats"></span>
+        <span class="sep"></span>
+        <label class="field lv-days-field" title="Archive days before today"><span>Days</span>
+          <select id="lv-days"></select></label>
+        <span class="sep"></span>
+        <span id="lv-fill-group" class="lv-fill-group">
+        <label class="field" title="Trade-by-trade backfill depth"><span>Fill</span>
+          <select id="lv-fill">
+            <option value="1">1 hour</option><option value="2">2 hours</option><option value="4">4 hours</option>
+            <option value="8">8 hours</option><option value="12">12 hours</option><option value="24">24 hours</option>
+            <option value="all">whole gap</option>
+          </select></label>
+        <span id="lv-fill-info" class="lv-fill-info" tabindex="0" title="">
+          <span class="lv-progress"><span id="lv-progress-bar"></span></span>
+          <span id="lv-fill-text" class="lv-fill-text"></span>
+          <i id="lv-stripes" class="lv-swatch hidden"></i>
+          <span id="lv-panel" class="popover lv-panel hidden">
+            <span class="lv-panel-title">Filling tick-by-tick data from Binance</span>
+            <span class="lv-panel-grid" id="lv-panel-grid"></span>
+            <span class="pop-note"><i class="lv-swatch"></i> Striped region: 1-minute candles only until tick backfill completes.</span>
+          </span>
+        </span>
+        </span>
+        <span id="lv-complete" class="lv-complete hidden" role="img" aria-label="All data loaded" title="All tick data loaded">
+          <svg viewBox="0 0 16 16" width="15" height="15"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.6 8.3l2.3 2.3 4.5-4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span id="lv-notice" class="lv-notice"></span>
+        <button id="lv-exit" class="btn small lv-exit-btn">Exit Live</button>
+      </div>
 
       <div class="spacer"></div>
 
@@ -460,43 +499,8 @@
         <button id="lv-toggle" class="btn hidden"><span class="lv-dot"></span>Live</button>
         <button id="bar-hide-btn" class="btn small bar-hide-btn" title="Full-screen chart mode">&#9650;</button>
       </div>
+      </div>
     </header>
-
-    <div id="live-bar" class="replay-bar live-bar hidden">
-      <span id="lv-state" class="lv-state"><span class="lv-dot"></span><span id="lv-state-text">Connecting</span></span>
-      <span id="lv-delay" class="muted" title="Exchange latency"></span>
-      <span id="lv-clock" class="rp-clock" title="Exchange clock (UTC)"></span>
-      <span id="session-pill" class="session-pill" title="Current institutional market session & countdown (UTC)"></span>
-      <span id="mkt-stats" class="mkt-stats"></span>
-      <span class="sep"></span>
-      <label class="field" title="Archive days before today"><span>Days</span>
-        <select id="lv-days"></select></label>
-      <span class="sep"></span>
-      <span id="lv-fill-group" class="lv-fill-group">
-      <label class="field" title="Trade-by-trade backfill depth"><span>Fill</span>
-        <select id="lv-fill">
-          <option value="1">1 hour</option><option value="2">2 hours</option><option value="4">4 hours</option>
-          <option value="8">8 hours</option><option value="12">12 hours</option><option value="24">24 hours</option>
-          <option value="all">whole gap</option>
-        </select></label>
-      <span id="lv-fill-info" class="lv-fill-info" tabindex="0" title="">
-        <span class="lv-progress"><span id="lv-progress-bar"></span></span>
-        <span id="lv-fill-text" class="lv-fill-text"></span>
-        <i id="lv-stripes" class="lv-swatch hidden"></i>
-        <span id="lv-panel" class="popover lv-panel hidden">
-          <span class="lv-panel-title">Filling tick-by-tick data from Binance</span>
-          <span class="lv-panel-grid" id="lv-panel-grid"></span>
-          <span class="pop-note"><i class="lv-swatch"></i> Striped region: 1-minute candles only until tick backfill completes.</span>
-        </span>
-      </span>
-      </span>
-      <span id="lv-complete" class="lv-complete hidden" role="img" aria-label="All data loaded" title="All tick data loaded">
-        <svg viewBox="0 0 16 16" width="15" height="15"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.6 8.3l2.3 2.3 4.5-4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </span>
-      <span class="spacer"></span>
-      <span id="lv-notice" class="lv-notice"></span>
-      <button id="lv-exit" class="btn small">Exit Live</button>
-    </div>
 
     <div id="replay-bar" class="replay-bar hidden">
       <button id="rp-reset" class="btn small" title="Back to start">&#9198;&#xFE0E;</button>
