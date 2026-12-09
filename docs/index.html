@@ -12,8 +12,9 @@
     <link rel="icon" type="image/svg+xml" href="./jc-mark.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="./jc-icon-180.png" />
     <title>Jonny's Chart — Executive Orderflow Terminal</title>
-    <script type="module" crossorigin src="./assets/index-tzarooRz.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CCmHiiOA.css">
+    <script type="module" crossorigin src="./assets/index-DFK6YKHA.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/vendor-charts-CwqijZ85.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Up3DugDq.css">
   </head>
   <body>
     <header class="toolbar lux-toolbar" id="toolbar">
@@ -113,6 +114,7 @@
               <label class="row fp-slider-row"><span>Candle Width</span><span class="fp-slider-wrap"><input id="fp-cw" type="range" min="4" max="36" step="1" /><b id="fp-cw-v"></b></span></label>
               <label class="row fp-slider-row"><span>Table Scale</span><span class="fp-slider-wrap"><input id="fp-ts" type="range" min="65" max="220" step="5" /><b id="fp-ts-v"></b></span></label>
               <label class="row fp-slider-row"><span>Fade Zoom</span><span class="fp-slider-wrap"><input id="fp-fade" type="range" min="24" max="100" step="2" /><b id="fp-fade-v"></b></span></label>
+              <label class="row check"><input id="fp-pro" type="checkbox" checked /> <span>Show Buy/Sell Walls, Magnets &amp; Bottom &Delta; Row</span></label>
             </div>
 
             <!-- Tab: Candle Volume Delta Labels -->
@@ -231,8 +233,18 @@
             <!-- Tab: Order Book & Heatmap -->
             <div class="suite-pane" id="of-book">
               <div class="suite-toggle-bar live-only">
-                <div><b>DOM Order Book Ladder</b><small>Live depth of market &amp; market prints (Live mode)</small></div>
+                <div><b>Live Time &amp; Sales Tape</b><small>Real-time buys/sells, 15s buyer pressure bar &amp; whale filter (Coinbase &amp; Binance)</small></div>
+                <button id="tape-toggle" type="button" class="btn small">Open Tape</button>
+              </div>
+              <div class="suite-divider"></div>
+              <div class="suite-toggle-bar live-only">
+                <div><b>DOM Order Book Ladder</b><small>Live depth of market &amp; market prints (Binance Live)</small></div>
                 <button id="dom-toggle" type="button" class="btn small">Open DOM</button>
+              </div>
+              <div class="suite-divider"></div>
+              <div class="suite-toggle-bar live-only">
+                <div><b>Resting Liquidity Walls</b><small>Auto-labels top Bid/Ask order book walls &amp; feeds Market Reader</small></div>
+                <button id="bwalls-toggle" type="button" class="btn small">Active</button>
               </div>
               <div class="suite-divider"></div>
               <div id="hm-split" class="live-only">
@@ -260,9 +272,23 @@
             </div>
             <div class="suite-tabs" data-suite="ov">
               <button type="button" class="stab active" data-stab="ov-panes">Panes</button>
+              <button type="button" class="stab" data-stab="ov-struct">Structure</button>
               <button type="button" class="stab" data-stab="ov-ma">MAs</button>
               <button type="button" class="stab" data-stab="vw-pop">VWAP</button>
               <button type="button" class="stab" data-stab="ov-lvl">Sessions</button>
+            </div>
+
+            <!-- Tab: Market Structure & Liquidity Zones (Batch E1) -->
+            <div class="suite-pane" id="ov-struct">
+              <div class="suite-toggle-bar">
+                <div><b>Structure &amp; Liquidity Zones</b><small>BSL/SSL pools, Breakouts (BOS/CHoCH), Rejections &amp; FVG</small></div>
+                <button id="st-toggle" type="button" class="btn small">Enable</button>
+              </div>
+              <label class="row check"><input id="st-pools" type="checkbox" checked /> <span>Liquidity Pools (BSL / SSL / EQH / EQL)</span></label>
+              <label class="row check"><input id="st-brk" type="checkbox" checked /> <span>Confirmed Breakouts &amp; Shifts (BOS / CHoCH)</span></label>
+              <label class="row check"><input id="st-rej" type="checkbox" checked /> <span>Liquidity Sweep Rejections (REJ &#9650;/&#9660;)</span></label>
+              <label class="row check"><input id="st-fvg" type="checkbox" checked /> <span>Auto-Expiring Supply / Demand Gaps (FVG)</span></label>
+              <label class="row check"><input id="st-div" type="checkbox" checked /> <span>Buyer/Seller Divergences (BULL / BEAR DIV)</span></label>
             </div>
 
             <!-- Tab: Bottom Panes (Volume, Delta Histogram, CVD) -->
@@ -418,6 +444,7 @@
         <button id="bw-btn" class="btn exec-btn exec-gold" title="Smart Auto-Pilot Bot, Top Whales, Grid, Backtester & Journal">&#9889; Auto-Bot</button>
         <button id="cb-trade-btn" class="btn exec-btn exec-emerald cb-trade-btn hidden" title="Private Encrypted Coinbase Perpetuals Vault">&#128274; Trade</button>
         <button id="hud-min-all" class="btn small" title="Minimize all floating chart windows (Clean Chart)">&#8863; Min</button>
+        <button id="chart-key-btn" class="btn small" title="Chart Key — Symbols, Bubbles, Grades & Sessions">?</button>
       </div>
 
       <span class="tb-div"></span>
@@ -502,6 +529,7 @@
         <button class="btn icon" data-tool="hline" title="Horizontal line"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1.5 8h13"/></svg></button>
         <button class="btn icon" data-tool="hray" title="Horizontal ray"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 8h10.5"/><circle cx="3.5" cy="8" r="1.6" fill="currentColor"/></svg></button>
         <button class="btn icon" data-tool="rect" title="Zone / Rectangle"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2.5" y="4" width="11" height="8" rx="1"/></svg></button>
+        <button class="btn icon" data-tool="avwap" title="Anchored VWAP — click any candle to plot fair value + ±1σ band"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="3.2" cy="11.5" r="1.7" fill="currentColor"/><path d="M4.6 10.6C7 9.2 9.5 6.8 13.8 4.4"/><path d="M5.5 7.4C8 6.2 10.5 4.4 13.8 2.4" stroke-dasharray="2 2" opacity="0.55"/><path d="M5.5 13.2C8.2 11.8 10.8 9.8 13.8 7.2" stroke-dasharray="2 2" opacity="0.55"/></svg></button>
         <button class="btn icon" data-tool="text" title="Text note"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 3.5h9M8 3.5v9.5"/></svg></button>
         <span class="draw-sep"></span>
         <button class="btn icon" id="draw-magnet" title="Snap to OHLC"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 3v5a4 4 0 008 0V3M4 5.5h2.5M9.5 5.5H12"/></svg></button>
@@ -549,6 +577,7 @@
       </div>
       <div class="dom-body"><canvas></canvas><div class="dom-note hidden"></div></div>
     </aside>
+    <aside id="tape-panel" class="tape-panel hidden" aria-label="Live Time &amp; Sales Tape"></aside>
     <div id="split-pane" class="split-pane hidden">
       <div id="split-resizer" class="dom-resizer" title="Drag to resize split chart"></div>
       <iframe id="split-frame" class="split-frame" title="Second chart"></iframe>
@@ -636,6 +665,62 @@
           <button class="btn small bw-tab" data-tab="journal">&#128211; Journal</button>
         </div>
         <div id="bw-body" class="cb-body"></div>
+      </div>
+    </div>
+
+    <!-- Interactive Chart Key Legend modal -->
+    <div id="chart-key-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Chart Key">
+      <div class="modal-card cb-modal-card" style="max-width:540px">
+        <div class="modal-head">
+          <span class="modal-title"><span class="ind-fx gold-fx">?</span> Chart Key &amp; Signal Legend</span>
+          <span class="modal-hint">Quick Reference</span>
+          <button id="chart-key-close" class="btn small" title="Close (Esc)">&#10005;</button>
+        </div>
+        <div class="cb-body ck-grid">
+          <div class="ck-sec">
+            <div class="ck-sec-title">Orderflow Flow-State Labels</div>
+            <div class="ck-row"><span class="ck-badge bull">&#9650; ABS</span><div><b>Buyer Absorption</b><small>Heavy market selling absorbed by passive bids at the lows — bullish reversal bias.</small></div></div>
+            <div class="ck-row"><span class="ck-badge bear">&#9660; ABS</span><div><b>Seller Absorption</b><small>Heavy market buying absorbed by passive asks at the highs — bearish reversal bias.</small></div></div>
+            <div class="ck-row"><span class="ck-badge warn">&#9660; EXH / &#9650; EXH</span><div><b>Climax Exhaustion</b><small>Blow-off volume losing momentum — expect pullback or consolidation.</small></div></div>
+            <div class="ck-row"><span class="ck-badge gold">&#9889; TREND</span><div><b>Strong Trend Ignition</b><small>Aligned candle body + positive directional delta + volume expansion.</small></div></div>
+          </div>
+          <div class="ck-sec">
+            <div class="ck-sec-title">Big Trade Whale Bubbles</div>
+            <div class="ck-row"><span class="ck-dot bull"></span><div><b>Green Circle</b><small>Aggressive market buy order. Solid = single block print; Hollow = multi-level book sweep.</small></div></div>
+            <div class="ck-row"><span class="ck-dot bear"></span><div><b>Red Circle</b><small>Aggressive market sell order. Larger radius = bigger notional print.</small></div></div>
+          </div>
+          <div class="ck-sec">
+            <div class="ck-sec-title">Smart Brain v3 Grades &amp; Guards</div>
+            <div class="ck-row"><span class="ck-badge gold">A+</span><div><b>Institutional Setup (82+ pts)</b><small>Trend pullback + Dual HTF (1h &amp; 4h) + Orderflow Delta + Vol-Gate.</small></div></div>
+            <div class="ck-row"><span class="ck-badge muted">Vol-Gate</span><div><b>Low-Vol Compression Skip</b><small>Stands down when ATR is too tight vs. taker fees (30m &lt; 0.70%, 15m &lt; 0.55%).</small></div></div>
+            <div class="ck-row"><span class="ck-badge bull">Runner</span><div><b>Profit-Protected Trail</b><small>Fixed SL in loss → locks fee-adjusted Break-Even at 1.0&times; ATR → trails winners monotonically.</small></div></div>
+          </div>
+          <div class="ck-sec">
+            <div class="ck-sec-title">Market Structure, Liquidity &amp; Order Book Walls</div>
+            <div class="ck-row"><span class="ck-badge bull">BOS &#9650;/&#9660;</span><div><b>Break of Structure (Confirmed Breakout)</b><small>Candle body close beyond a confirmed swing pivot backed by volume/delta.</small></div></div>
+            <div class="ck-row"><span class="ck-badge gold">CHoCH</span><div><b>Change of Character (Structure Shift)</b><small>First confirmed structural break against the prior trend — early reversal warning.</small></div></div>
+            <div class="ck-row"><span class="ck-badge warn">REJ &#9650;/&#9660;</span><div><b>Sweep Rejection / Failed Breakout</b><small>Price wicked past a swing or liquidity pool, triggered stops, and snapped back inside.</small></div></div>
+            <div class="ck-row"><span class="ck-badge gold">BSL / SSL</span><div><b>Liquidity Pools &amp; FVG Zones</b><small>Stop-loss clusters above highs (BSL/EQH) and below lows (SSL/EQL), plus unmitigated Supply/Demand FVGs.</small></div></div>
+            <div class="ck-row"><span class="ck-badge bull">BID/ASK WALL</span><div><b>Live Order Book Walls</b><small>Major resting limit-order clusters detected on the live Binance order book (&plusmn;2.5% of price).</small></div></div>
+          </div>
+          <div class="ck-sec">
+            <div class="ck-sec-title">Pro Orderflow Signals (Easy Guide)</div>
+            <div class="ck-row"><span class="ck-badge bull">BUY / SELL WALL</span><div><b>Stacked Footprint Imbalance Zone</b><small>3+ aggressive buy or sell rows stacked together inside a Footprint candle — acts as a bounce or rejection wall until tested.</small></div></div>
+            <div class="ck-row"><span class="ck-badge gold">MAGNET</span><div><b>Unfinished Auction (Gold Diamond)</b><small>Both buyers and sellers traded heavily at a candle's exact high or low — price often returns later to finish the auction.</small></div></div>
+            <div class="ck-row"><span class="ck-badge bull">BULL / BEAR DIV</span><div><b>Hidden Buyer / Seller Divergence</b><small><b>BULL DIV ▲</b>: Price made a lower low while real buying (CVD) rose. <b>BEAR DIV ▼</b>: Price made a higher high while buying weakened.</small></div></div>
+            <div class="ck-row"><span class="ck-badge gold">AVWAP</span><div><b>Anchored VWAP Drawing Tool</b><small>Click any swing high, low, or breakout candle to plot the average buyer/seller cost (&plusmn;1&sigma; band) from that exact moment.</small></div></div>
+            <div class="ck-row"><span class="ck-badge bull">Live Tape</span><div><b>Time &amp; Sales Stream (Orderflow &rarr; Book)</b><small>Live market orders with a 15-second Buyer vs. Seller bar, Calm/Active/Fast speed meter, and $5K+ / $25K+ / $100K+ whale filters.</small></div></div>
+          </div>
+          <div class="ck-sec">
+            <div class="ck-sec-title">Institutional Sessions (UTC)</div>
+            <div class="ck-sess-row">
+              <span class="ck-sess" style="--c:var(--sess-asia)"><i></i> Asia 00–08</span>
+              <span class="ck-sess" style="--c:var(--sess-ldn)"><i></i> London 07–16</span>
+              <span class="ck-sess" style="--c:var(--sess-ny)"><i></i> New York 13–22</span>
+              <span class="ck-sess" style="--c:var(--sess-overlap)"><i></i> Peak Overlap 13–16</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
