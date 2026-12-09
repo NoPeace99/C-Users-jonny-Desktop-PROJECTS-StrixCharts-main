@@ -12,8 +12,8 @@
     <link rel="icon" type="image/svg+xml" href="./jc-mark.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="./jc-icon-180.png" />
     <title>Jonny's Chart — Executive Orderflow Terminal</title>
-    <script type="module" crossorigin src="./assets/index-Dndt1piu.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DTwmAlWl.css">
+    <script type="module" crossorigin src="./assets/index-BMyQWSzY.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-xxzfgXUM.css">
   </head>
   <body>
     <header class="toolbar lux-toolbar" id="toolbar">
@@ -142,6 +142,15 @@
                 </div>
               </div>
               <label class="row check"><input id="cd-div" type="checkbox" checked /> <span>Highlight absorption / divergence in gold</span></label>
+              <div class="suite-divider"></div>
+              <div class="suite-toggle-bar">
+                <div><b>Absorption · Exhaustion · Impulse</b><small>Visual chart tags &amp; halos when buyers/sellers absorb, exhaust, or surge</small></div>
+                <button id="fs-toggle" type="button" class="btn small">Enable</button>
+              </div>
+              <div class="suite-check-grid">
+                <label class="row check"><input id="fs-abs" type="checkbox" checked /> <span>ABS / EXH Badges</span></label>
+                <label class="row check"><input id="fs-imp" type="checkbox" checked /> <span>Strong Trend ⚡</span></label>
+              </div>
             </div>
 
             <!-- Tab: Big Trades (Whale Bubbles) -->
@@ -407,6 +416,7 @@
         <button id="reader-btn" class="btn exec-btn" title="Live Multi-Timeframe & Orderflow Market Reader">Reader</button>
         <button id="bw-btn" class="btn exec-btn exec-gold" title="Smart Auto-Pilot Bot, Top Whales, Grid, Backtester & Journal">&#9889; Auto-Bot</button>
         <button id="cb-trade-btn" class="btn exec-btn exec-emerald cb-trade-btn hidden" title="Private Encrypted Coinbase Perpetuals Vault">&#128274; Trade</button>
+        <button id="hud-min-all" class="btn small" title="Minimize all floating chart windows (Clean Chart)">&#8863; Min</button>
       </div>
 
       <span class="tb-div"></span>
@@ -428,6 +438,7 @@
       <span id="lv-state" class="lv-state"><span class="lv-dot"></span><span id="lv-state-text">Connecting</span></span>
       <span id="lv-delay" class="muted" title="Exchange latency"></span>
       <span id="lv-clock" class="rp-clock" title="Exchange clock (UTC)"></span>
+      <span id="session-pill" class="session-pill" title="Current institutional market session & countdown (UTC)"></span>
       <span id="mkt-stats" class="mkt-stats"></span>
       <span class="sep"></span>
       <label class="field" title="Archive days before today"><span>Days</span>
@@ -501,6 +512,7 @@
       <div id="reader-hud" class="reader-hud hidden"></div>
       <div id="bot-hud" class="bot-hud hidden"></div>
       <div id="cb-pos-hud" class="cb-pos-hud hidden"></div>
+      <button id="hud-min-float" class="btn small hud-min-float hidden" title="Minimize all open chart HUDs">&#8863; Minimize All</button>
       <button id="lv-latest" class="btn lv-latest hidden" title="Jump to latest candle">Latest &#8677;</button>
       <div id="welcome" class="welcome">
         <div class="welcome-card">
