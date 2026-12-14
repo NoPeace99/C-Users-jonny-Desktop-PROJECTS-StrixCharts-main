@@ -12,9 +12,9 @@
     <link rel="icon" type="image/svg+xml" href="./jc-mark.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="./jc-icon-180.png" />
     <title>Jonny's Chart — Executive Orderflow Terminal</title>
-    <script type="module" crossorigin src="./assets/index-CE8l3FII.js"></script>
+    <script type="module" crossorigin src="./assets/index-D9_doybv.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vendor-charts-CwqijZ85.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-BHraC5k_.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-CwY_lxyh.css">
   </head>
   <body>
     <header class="toolbar lux-toolbar" id="toolbar">
@@ -70,9 +70,9 @@
 
       <!-- ZONE 3: Organized Analytical Suites (3 sleek menus + fx Indicators) -->
       <div class="tb-zone tb-suites-zone">
-        <!-- SUITE 1: ORDERFLOW (Footprint, Candle Δ Labels, Big Trades, Profiles, Book & Heatmap) -->
+        <!-- SUITE 1: ORDERFLOW (Footprint, Candle Δ Labels, Big Trades, MBO Icebergs, Profiles, Book & Heatmap) -->
         <div class="split suite-wrap">
-          <button id="of-suite-btn" class="btn caret suite-trigger" data-pop="of-suite-pop" title="Footprint, Candle Δ Labels, Big Trades, Volume Profiles, DOM & Heatmap">
+          <button id="of-suite-btn" class="btn caret suite-trigger" data-pop="of-suite-pop" title="Footprint, Candle Δ Labels, Big Trades, MBO Icebergs, Volume Profiles, DOM & Heatmap">
             <span class="suite-dot" id="of-dot"></span>Orderflow <span class="chev">&#9662;</span>
           </button>
           <div id="of-suite-pop" class="popover suite-pop hidden">
@@ -84,6 +84,7 @@
               <button type="button" class="stab active" data-stab="of-fp">Footprint</button>
               <button type="button" class="stab" data-stab="of-cd">&Delta; Labels</button>
               <button type="button" class="stab" data-stab="of-bub">Big Trades</button>
+              <button type="button" class="stab" data-stab="of-ice">Icebergs</button>
               <button type="button" class="stab" data-stab="of-pf">Profiles</button>
               <button type="button" class="stab" data-stab="of-book">Book</button>
             </div>
@@ -191,6 +192,64 @@
               <div class="pop-note"><span class="dot filled"></span> single block &nbsp; <span class="dot hollow"></span> multi-level sweep &nbsp; green = buy, red = sell</div>
             </div>
 
+            <!-- Tab: Proprietary MBO Iceberg Reconstructor -->
+            <div class="suite-pane" id="of-ice">
+              <div class="suite-toggle-bar">
+                <div><b>MBO Iceberg Engine</b><small>Filters fractioned iceberg slices &amp; merges them into one big order</small></div>
+                <button id="ice-toggle" type="button" class="btn small">Enable</button>
+              </div>
+              <div class="ice-status-row">
+                <span class="ice-mode-pill" id="ice-mode-badge">IDLE</span>
+                <span class="ice-stat-txt" id="ice-summary-txt">Enable to track hidden orders</span>
+              </div>
+              <div class="suite-check-grid">
+                <label class="row check"><input id="ice-passive" type="checkbox" checked /> <span>Passive Reloading Icebergs</span></label>
+                <label class="row check"><input id="ice-aggr" type="checkbox" checked /> <span>Aggressive Split Sweeps</span></label>
+              </div>
+              <div class="row">
+                <span>Threshold</span>
+                <div class="seg" id="ice-mode">
+                  <button class="btn" data-v="auto">Auto</button>
+                  <button class="btn" data-v="manual">Manual USD</button>
+                </div>
+              </div>
+              <div class="row" id="ice-auto-row">
+                <span>Sensitivity</span>
+                <div class="seg" id="ice-sens">
+                  <button class="btn" data-v="low" title="More reconstructed icebergs (lower USD floor)">Low</button>
+                  <button class="btn" data-v="medium" title="Balanced institutional icebergs">Medium</button>
+                  <button class="btn" data-v="strong" title="Whale-only massive icebergs">Strong</button>
+                </div>
+              </div>
+              <div class="row" id="ice-manual-row">
+                <span>Min Total USD</span>
+                <div class="pair">
+                  <input id="ice-min-usd" type="number" min="500" step="5000" placeholder="50000" />
+                  <span class="muted">USD</span>
+                </div>
+              </div>
+              <label class="row fp-slider-row"><span>Min Slices</span><span class="fp-slider-wrap"><input id="ice-slices" type="range" min="2" max="15" step="1" /><b id="ice-slices-v">3×</b></span></label>
+              <label class="row fp-slider-row"><span>Merge Window</span><span class="fp-slider-wrap"><input id="ice-gap" type="range" min="300" max="5000" step="100" /><b id="ice-gap-v">1.5s</b></span></label>
+              <div class="suite-check-grid">
+                <label class="row check"><input id="ice-shelves" type="checkbox" checked /> <span>Active Shelf Lines</span></label>
+                <label class="row check"><input id="ice-labels" type="checkbox" checked /> <span>Size &amp; Slice Labels</span></label>
+              </div>
+              <label class="row check" id="ice-xven-row" title="Overlay true order-ID L3 matches from Coinbase Exchange spot alongside Binance L2+Tape">
+                <input id="ice-xven" type="checkbox" /> <span>Cross-venue Coinbase L3 Order-ID stream (Binance charts)</span>
+              </label>
+              <div class="pop-note">
+                <span class="ice-key-dia buy"></span> Buy Iceberg &nbsp;
+                <span class="ice-key-dia sell"></span> Sell Iceberg &nbsp;
+                <span class="ice-key-sq buy"></span> Split Buy &nbsp;
+                <span class="ice-key-sq sell"></span> Split Sell
+              </div>
+              <div class="ice-feed-head">
+                <span>Consolidated Icebergs</span>
+                <button id="ice-clear" type="button" class="btn small">Clear</button>
+              </div>
+              <div id="ice-feed" class="ice-feed"></div>
+            </div>
+
             <!-- Tab: Volume Profiles -->
             <div class="suite-pane" id="of-pf">
               <div class="suite-toggle-bar">
@@ -274,17 +333,47 @@
             <div class="suite-tabs" data-suite="ov">
               <button type="button" class="stab active" data-stab="ov-panes">Panes</button>
               <button type="button" class="stab" data-stab="ov-struct">Structure</button>
+              <button type="button" class="stab" data-stab="ov-range">Ranges</button>
               <button type="button" class="stab" data-stab="ov-ma">MAs</button>
               <button type="button" class="stab" data-stab="vw-pop">VWAP</button>
               <button type="button" class="stab" data-stab="ov-lvl">Sessions</button>
             </div>
 
+            <!-- Tab: Consolidation Range & Break -->
+            <div class="suite-pane" id="ov-range">
+              <div class="suite-toggle-bar">
+                <div><b>Consolidation Range &amp; Break</b><small>Range boxes, dashed 50% midline, Break &#9650;/&#9660; &amp; alerts</small></div>
+                <button id="rb-toggle" type="button" class="btn small">Enable</button>
+              </div>
+              <label class="row fp-slider-row"><span>Min Bars</span><span class="fp-slider-wrap"><input id="rb-bars" type="range" min="4" max="30" step="1" /><b id="rb-bars-v"></b></span></label>
+              <label class="row fp-slider-row"><span>Range Sensitivity</span><span class="fp-slider-wrap"><input id="rb-atr" type="range" min="0.8" max="4.5" step="0.1" /><b id="rb-atr-v"></b></span></label>
+              <div class="row">
+                <span>Break Trigger</span>
+                <div class="seg" id="rb-mode">
+                  <button type="button" class="btn" data-v="close">Candle Close</button>
+                  <button type="button" class="btn" data-v="wick">Wick Touch</button>
+                </div>
+              </div>
+              <label class="row check"><input id="rb-mid" type="checkbox" checked /> <span>Dashed 50% Midline</span></label>
+              <label class="row check"><input id="rb-brk" type="checkbox" checked /> <span>Break &#9650; / &#9660; Arrows &amp; Labels</span></label>
+              <label class="row check"><input id="rb-alerts" type="checkbox" checked /> <span>Range Detected &amp; Break Alerts</span></label>
+              <div class="row">
+                <span>Box Color</span>
+                <div class="pair" style="align-items:center;gap:8px">
+                  <input id="rb-color" type="color" value="#e67e22" style="width:32px;height:24px;padding:0;border:none;background:transparent;cursor:pointer" />
+                  <button id="rb-reset" type="button" class="btn small" title="Reset defaults">Reset</button>
+                  <button id="rb-test-alert" type="button" class="btn small" title="Preview Range Detected alert banner">Test Alert</button>
+                </div>
+              </div>
+            </div>
+
             <!-- Tab: Market Structure & Liquidity Zones (Batch E1) -->
             <div class="suite-pane" id="ov-struct">
               <div class="suite-toggle-bar">
-                <div><b>Structure &amp; Liquidity Zones</b><small>BSL/SSL pools, Breakouts (BOS/CHoCH), Rejections &amp; FVG</small></div>
+                <div><b>Structure &amp; Liquidity Zones</b><small>HH/HL/LH/LL swings, BSL/SSL pools, BOS/CHoCH, Rejections &amp; FVG</small></div>
                 <button id="st-toggle" type="button" class="btn small">Enable</button>
               </div>
+              <label class="row check"><input id="st-swings" type="checkbox" checked /> <span>Swing Labels (HH / HL / LH / LL)</span></label>
               <label class="row check"><input id="st-pools" type="checkbox" checked /> <span>Liquidity Pools (BSL / SSL / EQH / EQL)</span></label>
               <label class="row check"><input id="st-brk" type="checkbox" checked /> <span>Confirmed Breakouts &amp; Shifts (BOS / CHoCH)</span></label>
               <label class="row check"><input id="st-rej" type="checkbox" checked /> <span>Liquidity Sweep Rejections (REJ &#9650;/&#9660;)</span></label>
@@ -353,18 +442,20 @@
             <!-- Tab: Sessions & Key Levels -->
             <div class="suite-pane" id="ov-lvl">
               <div class="suite-toggle-bar">
-                <div><b>Sessions &amp; Key Levels</b><small>Asia / London / NY shading + PDH / PDL / Daily Open</small></div>
+                <div><b>Sessions &amp; Key Levels</b><small>PDH / PDL, VAH / VAL (70%), POC, Daily Open &amp; Sessions</small></div>
                 <button id="lvl-toggle" type="button" class="btn small">Enable All</button>
               </div>
-              <label class="row check"><input id="lvl-sess" type="checkbox" /> <span>Asia / London / NY Session Shading</span></label>
-              <label class="row check"><input id="lvl-pdhl" type="checkbox" /> <span>Prior Day High / Low (PDH / PDL)</span></label>
+              <label class="row check"><input id="lvl-pdhl" type="checkbox" checked /> <span>Prior Day High / Low (PDH / PDL)</span></label>
+              <label class="row check"><input id="lvl-vahl" type="checkbox" checked /> <span>Prior Day Value Area (VAH / VAL)</span></label>
+              <label class="row check"><input id="lvl-poc" type="checkbox" /> <span>Prior Day Point of Control (POC)</span></label>
               <label class="row check"><input id="lvl-do" type="checkbox" /> <span>Daily Open Line (00:00 UTC)</span></label>
+              <label class="row check"><input id="lvl-sess" type="checkbox" /> <span>Asia / London / NY Session Shading</span></label>
             </div>
           </div>
         </div>
 
         <!-- TradingView-style Indicators & Pine Script -->
-        <button id="ind-btn" class="btn ind-btn" title="Add or customize 57+ indicators & Pine Scripts (shortcut: /)">
+        <button id="ind-btn" class="btn ind-btn" title="Add or customize 58+ indicators & Pine Scripts (shortcut: /)">
           <span class="ind-fx">fx</span> Indicators <span id="ind-badge" class="ind-badge hidden"></span>
         </button>
 
@@ -479,6 +570,9 @@
 
       <!-- ZONE 4: Executive Intelligence & Trade Dock -->
       <div class="tb-zone tb-exec-zone">
+        <button id="hhhl-btn" class="btn exec-btn" title="One-click toggle: Swing Structure (HH / HL / LH / LL) markers on candles">HH/HL</button>
+        <button id="threebar-btn" class="btn exec-btn" title="One-click toggle: Highlight 3-Bar Candlestick Patterns (3-Bar Play &amp; 3-Bar Trend Runs)">3-Bar</button>
+        <button id="open15m-btn" class="btn exec-btn" title="One-click toggle: Highlight 15m Opening Candles &amp; High/Low lines (ideal on 5m charts)">15m Open</button>
         <button id="reader-btn" class="btn exec-btn" title="Live Multi-Timeframe & Orderflow Market Reader">Reader</button>
         <button id="bw-btn" class="btn exec-btn exec-gold" title="Smart Auto-Pilot Bot, Top Whales, Grid, Backtester & Journal">&#9889; Auto-Bot</button>
         <button id="orb-btn" class="btn exec-btn exec-orb" title="Isolated Auto-ORB Opening Range Breakout Engine">&#9678; Auto-ORB</button>
